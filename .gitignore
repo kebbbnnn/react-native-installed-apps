@@ -1,0 +1,23 @@
+node_modules/
+lib/
+*.log
+
+# macOS
+.DS_Store
+*.xcworkspace
+*.xcodeproj/xcuserdata/
+Pods/
+
+# Windows
+*.vcxproj.user
+x64/
+x86/
+ARM/
+ARM64/
+Debug/
+Release/
+
+# Linux build
+build/
+*.o
+*.so

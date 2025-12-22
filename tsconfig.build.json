@@ -1,0 +1,14 @@
+{
+    "extends": "./tsconfig",
+    "compilerOptions": {
+        "declaration": true,
+        "noEmit": false,
+        "outDir": "lib/typescript"
+    },
+    "include": [
+        "src"
+    ],
+    "exclude": [
+        "lib"
+    ]
+}

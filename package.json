@@ -1,0 +1,74 @@
+{
+  "name": "react-native-installed-apps",
+  "version": "0.1.0",
+  "description": "React Native native module to scan installed applications on macOS, Windows, and Linux",
+  "main": "lib/commonjs/index.js",
+  "module": "lib/module/index.js",
+  "types": "lib/typescript/src/index.d.ts",
+  "react-native": "src/index.ts",
+  "source": "src/index.ts",
+  "files": [
+    "src",
+    "lib",
+    "macos",
+    "windows",
+    "linux",
+    "react-native-installed-apps.podspec",
+    "!**/__tests__",
+    "!**/__fixtures__",
+    "!**/__mocks__"
+  ],
+  "scripts": {
+    "typescript": "tsc --noEmit",
+    "prepare": "bob build",
+    "clean": "del-cli lib"
+  },
+  "keywords": [
+    "react-native",
+    "installed-apps",
+    "app-scanner",
+    "macos",
+    "windows",
+    "linux"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AIgrator/app-scanner.git"
+  },
+  "author": "AIgrator <aigrator@gmail.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/AIgrator/app-scanner/issues"
+  },
+  "homepage": "https://github.com/AIgrator/app-scanner#readme",
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-native": "^0.72.0",
+    "del-cli": "^5.0.0",
+    "react-native-builder-bob": "^0.23.0",
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
+  },
+  "react-native-builder-bob": {
+    "source": "src",
+    "output": "lib",
+    "targets": [
+      "commonjs",
+      "module",
+      [
+        "typescript",
+        {
+          "project": "tsconfig.build.json"
+        }
+      ]
+    ]
+  },
+  "codegenConfig": {
+    "name": "RNInstalledAppsSpec",
+    "type": "modules",
+    "jsSrcsDir": "src"
+  }
+}
