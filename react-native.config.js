@@ -1,4 +1,3 @@
-```javascript
 module.exports = {
   dependency: {
     platforms: {
@@ -31,4 +30,3 @@ module.exports = {
     },
   },
 };
-```
