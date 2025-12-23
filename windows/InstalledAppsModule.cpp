@@ -175,10 +175,18 @@ InstalledApps::ParseAppOutput(const std::wstring &output) {
 }
 
 void InstalledApps::getInstalledApps(
+    React::JSValueObject options,
     React::ReactPromise<React::JSValueArray> &&promise) noexcept {
   // Run on background thread
-  std::thread([this, promise = std::move(promise)]() mutable {
+  std::thread([this, options = std::move(options),
+               promise = std::move(promise)]() mutable {
     try {
+      // Note: On Windows, we use Get-StartApps which returns user-accessible
+      // apps. The 'locations' option is acknowledged but Windows doesn't have a
+      // clear distinction like macOS. Get-StartApps returns Start Menu apps
+      // which corresponds to USER_APPS. For SYSTEM_APPS, we could potentially
+      // add Get-AppxPackage for Windows Store apps in the future.
+
       // PowerShell command to get Start Menu apps with Base64 encoding
       std::wstring command =
           L"Get-StartApps | ForEach-Object { "

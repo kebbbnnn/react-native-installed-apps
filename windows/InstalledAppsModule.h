@@ -12,7 +12,8 @@ struct InstalledApps {
 
   REACT_METHOD(getInstalledApps, L"getInstalledApps")
   void
-  getInstalledApps(React::ReactPromise<React::JSValueArray> &&promise) noexcept;
+  getInstalledApps(React::JSValueObject options,
+                   React::ReactPromise<React::JSValueArray> &&promise) noexcept;
 
 private:
   React::ReactContext m_reactContext;

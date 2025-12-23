@@ -44,18 +44,46 @@ export type AppInfo = {
 };
 
 /**
+ * Predefined application locations.
+ * These abstract away platform-specific paths.
+ */
+export enum AppLocation {
+    /**
+     * User-accessible applications:
+     * - macOS: /Applications, ~/Applications
+     * - Windows: Start Menu apps
+     * - Linux: Standard XDG application directories
+     */
+    USER_APPS = 'user',
+
+    /**
+     * System applications and utilities:
+     * - macOS: /System/Applications, /System/Library/CoreServices
+     * - Windows: Windows Store apps
+     * - Linux: System-wide applications
+     */
+    SYSTEM_APPS = 'system',
+}
+
+/**
  * Options for getInstalledApps
  */
 export type GetInstalledAppsOptions = {
+    /**
+     * Predefined locations to search.
+     * Default: [AppLocation.USER_APPS] (only user-accessible apps)
+     */
+    locations?: AppLocation[];
+
+    /**
+     * Additional custom paths to search for applications.
+     * These are searched in addition to the locations specified.
+     */
+    customPaths?: string[];
+
     /**
      * Whether to use Spotlight for discovery on macOS.
      * Default: true
      */
     useSpotlight?: boolean;
-
-    /**
-     * Whether to use cached results on Windows.
-     * Default: true
-     */
-    useCache?: boolean;
 };

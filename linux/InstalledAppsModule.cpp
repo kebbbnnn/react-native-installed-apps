@@ -11,10 +11,10 @@
 
 namespace ReactNativeInstalledApps {
 
-std::vector<std::string> InstalledAppsModule::getSearchPaths() {
+std::vector<std::string> InstalledAppsModule::getUserAppPaths() {
   std::vector<std::string> paths;
 
-  // Standard XDG application directories
+  // Standard XDG application directories for user apps
   paths.push_back("/usr/share/applications");
   paths.push_back("/usr/local/share/applications");
 
@@ -22,25 +22,31 @@ std::vector<std::string> InstalledAppsModule::getSearchPaths() {
   const char *home = std::getenv("HOME");
   if (home) {
     paths.push_back(std::string(home) + "/.local/share/applications");
-    paths.push_back(std::string(home) + "/Applications");
 
     // Flatpak user apps
     paths.push_back(std::string(home) +
                     "/.local/share/flatpak/exports/share/applications");
-
-    // Nix profile
-    paths.push_back(std::string(home) + "/.nix-profile/share/applications");
-
-    // Guix profile
-    paths.push_back(std::string(home) + "/.guix-profile/share/applications");
   }
 
   // Snap applications
   paths.push_back("/var/lib/snapd/desktop/applications");
-  paths.push_back("/snap");
 
   // Flatpak system apps
   paths.push_back("/var/lib/flatpak/exports/share/applications");
+
+  return paths;
+}
+
+std::vector<std::string> InstalledAppsModule::getSystemAppPaths() {
+  std::vector<std::string> paths;
+
+  const char *home = std::getenv("HOME");
+
+  // Nix profile
+  if (home) {
+    paths.push_back(std::string(home) + "/.nix-profile/share/applications");
+    paths.push_back(std::string(home) + "/.guix-profile/share/applications");
+  }
 
   // NixOS
   paths.push_back("/run/current-system/sw/share/applications");
@@ -56,6 +62,28 @@ std::vector<std::string> InstalledAppsModule::getSearchPaths() {
   // Optional paths
   paths.push_back("/opt");
   paths.push_back("/usr/local/opt");
+  paths.push_back("/snap");
+
+  return paths;
+}
+
+std::vector<std::string>
+InstalledAppsModule::buildSearchPaths(const SearchOptions &options) {
+  std::vector<std::string> paths;
+
+  for (const auto &location : options.locations) {
+    if (location == "user") {
+      auto userPaths = getUserAppPaths();
+      paths.insert(paths.end(), userPaths.begin(), userPaths.end());
+    } else if (location == "system") {
+      auto systemPaths = getSystemAppPaths();
+      paths.insert(paths.end(), systemPaths.begin(), systemPaths.end());
+    }
+  }
+
+  // Add custom paths
+  paths.insert(paths.end(), options.customPaths.begin(),
+               options.customPaths.end());
 
   return paths;
 }
@@ -324,11 +352,15 @@ InstalledAppsModule::filterAndDeduplicate(const std::vector<AppInfo> &apps) {
 }
 
 void InstalledAppsModule::getInstalledApps(
+    const SearchOptions &options,
     std::function<void(const std::vector<AppInfo> &)> callback) {
   std::vector<std::string> desktopFiles;
 
+  // Build search paths from options
+  auto searchPaths = buildSearchPaths(options);
+
   // Scan all search paths
-  for (const auto &path : getSearchPaths()) {
+  for (const auto &path : searchPaths) {
     scanDirectory(path, desktopFiles);
   }
 
